@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Pengguna - PDF Master AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        .sidebar { min-height: 100vh; background-color: #0f172a; color: #fff; }
+        .sidebar .nav-link { color: #94a3b8; margin-bottom: 0.5rem; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { color: #fff; background-color: #1e293b; border-radius: 8px; }
+        .badge-vip { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+        .badge-free { background-color: #64748b; color: #fff; }
+        .card-stat { border: none; border-radius: 12px; transition: transform 0.2s; }
+        .card-stat:hover { transform: translateY(-3px); }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar Navigation -->
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse p-3">
+            <div class="d-flex align-items-center mb-4 ps-2">
+                <i class="bi bi-file-earmark-pdf-fill text-danger fs-3 me-2"></i>
+                <span class="fs-5 fw-bold">PDF Master AI</span>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="dashboard.html"><i class="bi bi-grid-1x2-fill me-2"></i> Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="compress-pdf-target.html"><i class="bi bi-file-zip-fill me-2"></i> Kompres PDF</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="vip-workspace.html"><i class="bi bi-star-fill me-2 text-warning"></i> Area VIP</a>
+                </li>
+            </ul>
+            <hr class="text-secondary mt-5">
+            <div class="d-grid">
+                <button id="btnLogout" class="btn btn-outline-danger btn-sm"><i class="bi bi-box-arrow-right me-1"></i> Keluar</button>
+            </div>
+        </nav>
+
+        <!-- Main Dashboard Content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <!-- Header User Profile -->
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+                <div>
+                    <h1 class="h2 fw-bold" id="userWelcome">Selamat Datang!</h1>
+                    <p class="text-muted mb-0" id="userEmailDisplay">Memuat data pengguna...</p>
+                </div>
+                <div>
+                    <span id="userRoleBadge" class="badge fs-6 px-3 py-2 rounded-pill">FREE USER</span>
+                </div>
+            </div>
+
+            <!-- Metric Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="card card-stat bg-white shadow-sm p-3">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-primary bg-opacity-10 p-3 me-3 text-primary">
+                                <i class="bi bi-hdd-network fs-3"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block">Batas Maksimal File</small>
+                                <h4 class="fw-bold mb-0" id="maxFileSizeLimit">20 MB</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-stat bg-white shadow-sm p-3">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-success bg-opacity-10 p-3 me-3 text-success">
+                                <i class="bi bi-lightning-charge-fill fs-3"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block">Kecepatan Engine</small>
+                                <h4 class="fw-bold mb-0" id="engineStatus">Standar Edge</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-stat bg-white shadow-sm p-3">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-warning bg-opacity-10 p-3 me-3 text-warning">
+                                <i class="bi bi-shield-lock-fill fs-3"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block">Status Langganan</small>
+                                <h4 class="fw-bold mb-0" id="subStatusText">Gratis</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Banner for Free Users -->
+            <div id="upgradeBanner" class="card bg-dark text-white p-4 mb-4 border-0 rounded-4 shadow-sm" style="display: none;">
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                    <div>
+                        <h4 class="fw-bold text-warning"><i class="bi bi-star-fill me-2"></i> Tingkatkan ke Akses VIP</h4>
+                        <p class="mb-0 text-light opacity-75">Buka batas file hingga 500 MB, prioritas antrean tinggi, dan fitur kompresi tingkat lanjut.</p>
+                    </div>
+                    <a href="vip-workspace.html" class="btn btn-warning fw-bold px-4 py-2 mt-3 mt-md-0">Upgrade VIP Sekarang</a>
+                </div>
+            </div>
+
+            <!-- Recent Activity Table -->
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white py-3 border-0">
+                    <h5 class="fw-bold mb-0">Riwayat Berkas Terakhir</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nama Berkas</th>
+                                <th>Ukuran Asli</th>
+                                <th>Ukuran Hasil</th>
+                                <th>Status</th>
+                                <th>Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">Belum ada riwayat pemrosesan berkas PDF.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const token = localStorage.getItem("pdf_master_access_token");
+        
+        if (!token) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        try {
+            // Dekode payload token JWT buatan backend
+            const payloadBase64 = token.replace("cf_jwt_", "");
+            const userData = JSON.parse(atob(payloadBase64));
+
+            document.getElementById("userWelcome").innerText = `Selamat Datang, ${userData.name || 'User'}!`;
+            document.getElementById("userEmailDisplay").innerText = userData.email || "";
+
+            const isVip = userData.role === "vip";
+            const roleBadge = document.getElementById("userRoleBadge");
+            const maxLimit = document.getElementById("maxFileSizeLimit");
+            const engineStatus = document.getElementById("engineStatus");
+            const subStatusText = document.getElementById("subStatusText");
+            const upgradeBanner = document.getElementById("upgradeBanner");
+
+            if (isVip) {
+                roleBadge.className = "badge badge-vip fs-6 px-3 py-2 rounded-pill";
+                roleBadge.innerText = "VIP MEMBER";
+                maxLimit.innerText = "500 MB";
+                engineStatus.innerText = "Priority Extreme";
+                subStatusText.innerText = "Aktif (VIP)";
+                upgradeBanner.style.display = "none";
+            } else {
+                roleBadge.className = "badge badge-free fs-6 px-3 py-2 rounded-pill";
+                roleBadge.innerText = "FREE USER";
+                maxLimit.innerText = "20 MB";
+                engineStatus.innerText = "Standar Edge";
+                subStatusText.innerText = "Gratis";
+                upgradeBanner.style.display = "block";
+            }
+        } catch (e) {
+            console.error("Token invalid:", e);
+            localStorage.removeItem("pdf_master_access_token");
+            window.location.href = "login.html";
+        }
+
+        document.getElementById("btnLogout").addEventListener("click", function () {
+            localStorage.removeItem("pdf_master_access_token");
+            window.location.href = "login.html";
+        });
+    });
+</script>
+
+</body>
+</html>
