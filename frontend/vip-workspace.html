@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Zone & Paket Langganan - PDF Master AI</title>
+    <meta name="description" content="Tingkatkan produktivitas Anda dengan keanggotaan VIP PDF Master AI. Kompresi tanpa batas, kecepatan prioritas tinggi, dan fitur AI eksklusif.">
+    <meta name="robots" content="index, follow">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <link rel="apple-touch-icon" href="assets/img/logo.png">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .vip-hero {
+            padding: 70px 0 40px;
+            text-align: center;
+            background: radial-gradient(100% 100% at 50% 0%, #fef3c7 0%, var(--bg) 100%);
+        }
+
+        .vip-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: #fef3c7;
+            color: #d97706;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #fde68a;
+        }
+
+        .vip-hero h1 {
+            font-size: clamp(30px, 4vw, 48px);
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        .vip-hero h1 span {
+            color: #d97706;
+        }
+
+        .vip-hero p {
+            max-width: 620px;
+            margin: auto;
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* PRICING CARDS */
+        .pricing-section {
+            padding: 40px 0 90px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .price-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .price-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .price-card.featured {
+            border: 2px solid #f59e0b;
+            box-shadow: 0 10px 30px -5px rgba(245, 158, 11, 0.2);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #f59e0b;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .price-header h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .price-header p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .price-val {
+            margin: 24px 0;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .price-val .amount {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        .price-val .period {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 32px;
+            flex: 1;
+        }
+
+        .feature-list li {
+            font-size: 13px;
+            color: #334155;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            color: var(--green);
+            font-weight: 900;
+        }
+
+        .btn-price {
+            width: 100%;
+            height: 46px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-price-primary {
+            background: #f59e0b;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-price-primary:hover {
+            background: #d97706;
+        }
+
+        .btn-price-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-price-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header role="banner">
+        <nav class="container">
+            <a href="index.html" class="logo" aria-label="PDF Master AI Homepage">
+                <img src="assets/img/logo.png" alt="PDF Master AI Logo" class="logo-img">
+                <div>
+                    <span class="logo-title">PDF Master AI</span>
+                    <span class="logo-sub">Smart PDF Workspace</span>
+                </div>
+            </a>
+
+            <div class="nav-links">
+                <div class="dropdown">
+                    <a href="index.html#tools" class="dropdown-btn">PDF Tools &#9662;</a>
+                    <div class="dropdown-content">
+                        <a href="compress-pdf-target.html">Kompres PDF (Target Size)</a>
+                        <a href="merge-pdf.html">Gabung PDF (Merge)</a>
+                        <a href="pdf-to-word.html">PDF ke Word</a>
+                        <a href="pdf-to-jpg.html">PDF ke Gambar</a>
+                    </div>
+                </div>
+
+                <a href="vip-workspace.html" style="color: #f59e0b; font-weight: 800;">👑 VIP Zone &amp; Harga</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="login.html" class="btn-secondary">Masuk</a>
+                <a href="register.html" class="btn-secondary">Daftar Free</a>
+                <a href="compress-pdf-target.html" class="btn-primary">Kompres PDF</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- VIP HERO -->
+        <section class="vip-hero">
+            <div class="container">
+                <div class="vip-badge">👑 Eksklusif Member VIP</div>
+                <h1>Nikmati Akses <span>Tanpa Batas</span> PDF Master AI</h1>
+                <p>Tingkatkan kecepatan proses kompresi, batas ukuran dokumen hingga 500 MB, serta akses prioritas engine Extreme Rasterization.</p>
+            </div>
+        </section>
+
+        <!-- PRICING SECTION -->
+        <section class="pricing-section">
+            <div class="container">
+                <div class="pricing-grid">
+
+                    <!-- PAKET GRATIS -->
+                    <div class="price-card">
+                        <div class="price-header">
+                            <h3>Free Member</h3>
+                            <p>Untuk pemrosesan dokumen standar harian</p>
+                        </div>
+                        <div class="price-val">
+                            <span class="amount">Rp 0</span>
+                            <span class="period">/selamanya</span>
+                        </div>
+                        <ul class="feature-list">
+                            <li>Maksimal file PDF 20 MB</li>
+                            <li>Batas 5 file per hari</li>
+                            <li>Mode kompresi Recommended</li>
+                            <li>Kecepatan proses standar</li>
+                        </ul>
+                        <a href="register.html" class="btn-price btn-price-secondary">Daftar Gratis</a>
+                    </div>
+
+                    <!-- PAKET VIP BULANAN -->
+                    <div class="price-card featured">
+                        <div class="popular-badge">Paling Populer</div>
+                        <div class="price-header">
+                            <h3>VIP Bulanan</h3>
+                            <p>Cocok untuk profesional &amp; mahasiswa</p>
+                        </div>
+                        <div class="price-val">
+                            <span class="amount">Rp 29.000</span>
+                            <span class="period">/bulan</span>
+                        </div>
+                        <ul class="feature-list">
+                            <li>Batas ukuran file hingga 200 MB</li>
+                            <li>Kompresi unlimited tanpa batas</li>
+                            <li>Akses Extreme Rasterization Engine</li>
+                            <li>Target ukuran presisi (CPNS/Portal)</li>
+                            <li>Kecepatan prioritas server AI</li>
+                        </ul>
+                        <a href="login.html" class="btn-price btn-price-primary">Langganan VIP Bulanan</a>
+                    </div>
+
+                    <!-- PAKET VIP TAHUNAN -->
+                    <div class="price-card">
+                        <div class="price-header">
+                            <h3>VIP Tahunan</h3>
+                            <p>Hemat hingga 45% untuk penggunaan jangka panjang</p>
+                        </div>
+                        <div class="price-val">
+                            <span class="amount">Rp 189.000</span>
+                            <span class="period">/tahun</span>
+                        </div>
+                        <ul class="feature-list">
+                            <li>Semua fitur VIP Bulanan</li>
+                            <li>Batas ukuran file hingga 500 MB</li>
+                            <li>Dukungan customer support prioritas 24/7</li>
+                            <li>Akses awal fitur AI terbaru</li>
+                        </ul>
+                        <a href="login.html" class="btn-price btn-price-primary">Langganan VIP Tahunan</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER SEO-ENHANCED -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col-brand">
+                    <div class="footer-brand">
+                        <img src="assets/img/logo.png" alt="PDF Master AI Logo" class="footer-logo-img">
+                        <span class="footer-brand-title">PDF Master AI</span>
+                    </div>
+                    <div class="footer-subtitle">Smart PDF Workspace</div>
+                    <p class="footer-desc">
+                        Solusi pemrosesan dan pengolahan dokumen PDF berbasis kecerdasan buatan dengan kecepatan tinggi dan keamanan terlindungi.
+                    </p>
+                    <div class="footer-email-support">
+                        Email Support: <a href="mailto:muhamadruslan5570@gmail.com">muhamadruslan5570@gmail.com</a>
+                    </div>
+                    <div class="footer-socials">
+                        <a href="https://web.facebook.com/mahesa.rendy.1" target="_blank" rel="noopener noreferrer">Facebook</a>
+                        <a href="https://www.instagram.com/justmrboy" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://x.com/Ruslan5570" target="_blank" rel="noopener noreferrer">X</a>
+                        <a href="https://wa.me/628381055378" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                        <a href="https://www.tiktok.com/@justmrboy" target="_blank" rel="noopener noreferrer">TikTok</a>
+                    </div>
+                </div>
+
+                <nav class="footer-col" aria-label="PDF Tools Populer">
+                    <h3 class="footer-column-title">PDF TOOLS POPULER</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="compress-pdf-target.html">Kompres PDF</a></li>
+                        <li><a href="merge-pdf.html">Gabung PDF (Merge)</a></li>
+                        <li><a href="pdf-to-word.html">Konversi PDF ke Word</a></li>
+                        <li><a href="pdf-to-jpg.html">Konversi PDF ke Gambar</a></li>
+                        <li><a href="vip-workspace.html" style="color: #f59e0b;">👑 Fitur &amp; Langganan VIP</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-col" aria-label="Perusahaan">
+                    <h3 class="footer-column-title">PERUSAHAAN</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="about.html">Tentang Kami</a></li>
+                        <li><a href="help.html">Pusat Bantuan</a></li>
+                        <li><a href="blog.html">Blog &amp; Panduan</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                        <li><a href="https://wa.me/628381055378" target="_blank" rel="noopener noreferrer">Kontak Kami</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-col" aria-label="Hukum dan Privasi">
+                    <h3 class="footer-column-title">HUKUM &amp; PRIVASI</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="privacy.html">Kebijakan Privasi</a></li>
+                        <li><a href="terms.html">Syarat &amp; Ketentuan</a></li>
+                        <li><a href="security.html">Keamanan Data PDF</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 <strong>PDF Master AI</strong>. All rights reserved.</div>
+                <div>Smart PDF Workspace Powered by AI</div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
